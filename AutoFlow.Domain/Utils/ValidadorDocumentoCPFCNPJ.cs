@@ -70,7 +70,7 @@ namespace AutoFlow.Domain.Utils
         public static string Limpardocumento(string documento)
         {
             // Se o documento veio preenchido, removemos tudo o que não for letra ou número 
-            // (Isso garante que pontos, traços, barras e espaços voem pelo ar e fique só o valor puro!)
+            // (Isso garante que pontos, traços, barras e espaços sejam descartados, ficando só o valor puro!)
             if (!string.IsNullOrEmpty(documento))
             {
                 documento = new string(documento.Where(char.IsLetterOrDigit).ToArray());

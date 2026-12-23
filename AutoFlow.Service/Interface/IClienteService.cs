@@ -12,6 +12,6 @@ namespace AutoFlow.Service.Interface
         Task<ClienteVM> AtualizarCliente (ClienteVM clienteVM);
         Task MarcarStatusDeletadoClienteVeiculos(int Id);
         Task MarcarComoDeletado(ClienteVM clienteVM);
-        Task<PagedResult<ClienteVM>> ObterClientesPaginadosAsync(int pagina, int quantidade, string nome, int? tipoDocumento, string documento);
+        Task<PagedResult<ClienteListaVM>> ObterClientesPaginadosAsync(int pagina, int quantidade, string nome, int? tipoDocumento, string documento);
     }
 }

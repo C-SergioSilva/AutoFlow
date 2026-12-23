@@ -83,7 +83,7 @@ namespace AutoFlow.Service.Services
             }
         }
 
-        public async Task<PagedResult<ClienteVM>> ObterClientesPaginadosAsync(int pagina, int quantidade, string nome, int? tipoDocumento, string documento)
+        public async Task<PagedResult<ClienteListaVM>> ObterClientesPaginadosAsync(int pagina, int quantidade, string nome, int? tipoDocumento, string documento)
         {
             if (pagina < 1) pagina = 1;
             if (quantidade < 1) quantidade = 10;
@@ -98,9 +98,9 @@ namespace AutoFlow.Service.Services
             var resultadoRepositorio = await repositorio.ObterClientesPaginadosAsync(
                 pagina, quantidade, nomeLimpo, tipoDocumento, documento);
 
-            return new PagedResult<ClienteVM>
+            return new PagedResult<ClienteListaVM>
             {
-                Items = map.Map<List<ClienteVM>>(resultadoRepositorio.Items),
+                Items = map.Map<List<ClienteListaVM>>(resultadoRepositorio.Items),
                 PageNumber = resultadoRepositorio.PageNumber,
                 PageSize = resultadoRepositorio.PageSize,
                 TotalRecords = resultadoRepositorio.TotalRecords

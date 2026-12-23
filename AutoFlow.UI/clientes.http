@@ -74,3 +74,6 @@ Content-Type: application/json
 
 { "id": 38, "nome": "Cliente 04 Nome Novo", "telefoneWhatsApp": "85988880000",
   "tipo": 2, "documento": "11144477735" }
+
+### 14. Listar um cliente CNPJ -> esperado "documentoMascarado": "**.***.xxx/xxxx-**"
+GET {{host}}/api/ClienteApi/paginados?nome=Solda
