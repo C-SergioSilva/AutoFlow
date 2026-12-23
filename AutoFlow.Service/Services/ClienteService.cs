@@ -20,16 +20,16 @@ namespace AutoFlow.Service.Services
             this.repositorio = repositorio;
         }
 
-        public async Task<ClienteVM> AdicionarSalvar(ClienteVM clienteVM)
+        public async Task<ClienteListaVM> AdicionarSalvar(ClienteVM clienteVM)
         {
             ValidarDocumento(clienteVM);
 
             var clienteEntidade = map.Map<Cliente>(clienteVM);
             var clienteAdicionado = await repositorio.AdicionarESalvar(clienteEntidade);
-            return map.Map<ClienteVM>(clienteAdicionado);
+            return map.Map<ClienteListaVM>(clienteAdicionado);
         }
 
-        public async Task<ClienteVM> AtualizarCliente(ClienteVM clienteVM)
+        public async Task<ClienteListaVM> AtualizarCliente(ClienteVM clienteVM)
         {
             var clienteEntidade = await repositorio.ObterPorId(clienteVM.Id)
                 ?? throw new NaoEncontradoException("Cliente não encontrado.");
@@ -41,46 +41,7 @@ namespace AutoFlow.Service.Services
 
             await repositorio.Commit();
 
-            return map.Map<ClienteVM>(clienteEntidade);
-        }
-
-        public async Task<ClienteVM> ObterClientePorId(int Id)
-        {
-            try
-            {
-                var clienteEntidade = await repositorio.ObterPorId(Id);
-                return map.Map<ClienteVM>(clienteEntidade);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message, ex);
-            }
-        }
-
-        public async Task<IEnumerable<ClienteVM>> ObterTodos()
-        {
-            try
-            {
-                var clientesEntidade = await repositorio.ObterTodos();
-                return map.Map<IEnumerable<ClienteVM>>(clientesEntidade);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message, ex);
-            }
-        }
-
-        public async Task<IEnumerable<ClienteVM>> ObterTodosClientesEVeiculos()
-        {
-            try
-            {
-                var clientesEntidade = await repositorio.ObterTodosClientesEVeiculos();
-                return map.Map<IEnumerable<ViewsModel.ClienteVM>>(clientesEntidade);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message, ex);
-            }
+            return map.Map<ClienteListaVM>(clienteEntidade);
         }
 
         public async Task<PagedResult<ClienteListaVM>> ObterClientesPaginadosAsync(int pagina, int quantidade, string nome, int? tipoDocumento, string documento)
@@ -107,37 +68,12 @@ namespace AutoFlow.Service.Services
             };
         }
 
-        public async Task MarcarStatusDeletadoClienteVeiculos2(int Id)
-        {
-            try
-            {
-                await repositorio.MarcarComoDeletadoClienteEVeiculo(Id); 
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message, ex);
-            }
-        }
-
         public async Task MarcarStatusDeletadoClienteVeiculos(int Id) 
         {
             _ = await repositorio.ObterPorId(Id)
                 ?? throw new NaoEncontradoException("Cliente não encontrado.");
 
             await repositorio.MarcarComoDeletadoClienteEVeiculo(Id);
-        }
-
-        public async Task MarcarComoDeletado(ClienteVM clienteVM)
-        {
-            try
-            {
-                var clienteEntidade = map.Map<Cliente>(clienteVM);
-                await repositorio.MarcarComoDeletado(clienteEntidade);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.Message, ex);
-            }
         }
 
         // Toda a validação do documento em UM lugar, usada pelo cadastro e pela edição

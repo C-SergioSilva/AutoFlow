@@ -13,23 +13,6 @@ public class ClienteApiController : ControllerBase // ou ClienteApiController
         this.clienteService = clienteService;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> ObterTodos()
-    {
-        try
-        {
-            // Aqui o serviço busca no banco e a API devolve o JSON puro
-            var lista = await clienteService.ObterTodos();
-            return Ok(lista);
-        }
-        catch (Exception ex)
-        {
-
-            throw new Exception(ex.Message, ex);
-        }
-
-    }
-
     [HttpGet("paginados")]
     public async Task<IActionResult> ObterClientesPaginados([FromQuery] int pagina = 1, [FromQuery] int quantidade = 10,
     [FromQuery] string nome = null, [FromQuery] int? tipoDocumento = null, [FromQuery] string documento = null)
@@ -48,7 +31,7 @@ public class ClienteApiController : ControllerBase // ou ClienteApiController
         }
 
         var criado = await clienteService.AdicionarSalvar(cliente);
-        return CreatedAtAction(nameof(ObterTodos), new { id = criado.Id }, criado);
+        return StatusCode(StatusCodes.Status201Created, criado);
     }
 
     [HttpDelete("{id}")]

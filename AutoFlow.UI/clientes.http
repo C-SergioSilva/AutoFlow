@@ -4,8 +4,8 @@
 POST {{host}}/api/ClienteApi
 Content-Type: application/json
 
-{ "nome": "Cliente  de teste passo 1.4", "telefoneWhatsApp": "85999990000",
-  "tipo": 1, "documento": "52998224725" }
+{ "nome": "Cliente de teste adicionar documento mascarado ", "telefoneWhatsApp": "85999991111",
+  "tipo": 1, "documento": "26315628010" }
 
 ### 2. Criar veículo para esse cliente -> esperado 201
 ### ATENÇÃO: troque o clienteId pelo id que veio no passo 1
@@ -16,7 +16,7 @@ Content-Type: application/json
 
 ### 3. Excluir o cliente (cascata) -> esperado 204
 ### ATENÇÃO: troque o 1 pelo id do cliente
-DELETE {{host}}/api/ClienteApi/3
+DELETE {{host}}/api/ClienteApi/35
 
 ### SIMULANDO ERROS (para testar tratamento de erros no front-end)
 
@@ -72,8 +72,11 @@ Content-Type: application/json
 POST {{host}}/api/ClienteApi
 Content-Type: application/json
 
-{ "id": 38, "nome": "Cliente 04 Nome Novo", "telefoneWhatsApp": "85988880000",
+{ "id": 38, "nome": "Cliente 04 Editado", "telefoneWhatsApp": "85988880000",
   "tipo": 2, "documento": "11144477735" }
 
 ### 14. Listar um cliente CNPJ -> esperado "documentoMascarado": "**.***.xxx/xxxx-**"
 GET {{host}}/api/ClienteApi/paginados?nome=Solda
+
+### 15. Rota sem paginação foi removida -> esperado 405
+GET {{host}}/api/ClienteApi
